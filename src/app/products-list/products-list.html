@@ -1,0 +1,35 @@
+<div class="product-container">
+  <div *ngIf="produits.length > 0; else noProducts" class="products-grid">
+    <div *ngFor="let product of produits" class="product-card">
+      <!-- Header de la card -->
+      <div class="product-card-header">
+        <h3>{{ product.nom | uppercase }}</h3>
+      </div>
+      
+      <!-- Corps de la card -->
+      <div class="product-card-body">
+        <div class="product-price">{{ product.prix }} FCFA</div>
+      </div>
+      
+      <!-- Footer de la card -->
+      <div class="product-card-footer">
+        <button class="btn-details" (click)="viewDetails(product.id)">
+          Voir détails
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noProducts>
+    <p class="no-products">📦 Aucun produit disponible pour le moment.</p>
+  </ng-template>
+  <div class="add-product-section">
+    
+    <button class="btn-details" (click)="viewProduit()" >Refraiche</button>
+  </div>
+  <div class="add-product-section">
+    <h2>➕ Ajouter un produit</h2>
+    
+    <app-add-product (envoieproduit)="ajouterProduit($event)"></app-add-product>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="login-container">
+  <h2>Connexion</h2>
+
+  <div *ngIf="messageerreur" class="error">
+    {{ messageerreur }}
+  </div>
+
+  <div class="form-group">
+    <label>Email :</label>
+    <input type="email" [(ngModel)]="email" name="email" placeholder="Votre email" />
+  </div>
+
+  <div class="form-group">
+    <label>Mot de passe :</label>
+    <input type="password" [(ngModel)]="mot_de_passe" name="mot_de_passe" placeholder="Votre mot de passe" />
+  </div>
+
+  <button (click)="login()">Se connecter</button>
+
+  <p class="hint">Utilisez : amar@jant.tech / @mar2029UAHB</p>
+</div>

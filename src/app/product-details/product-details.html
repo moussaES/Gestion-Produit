@@ -1,0 +1,17 @@
+<div class="details-container">
+  <div *ngIf="produits; else notFound">
+    <h2>Détails du Produit</h2>
+    <p><strong>ID :</strong> {{ produits.id }}</p>
+    <p><strong>Nom :</strong> {{ produits.nom }}</p>
+    <p><strong>Prix :</strong> {{ produits.prix }} FCFA</p>
+    <p><strong>Description :</strong> {{ produits.description || 'Pas de description' }}</p>
+    <p><strong>Date :</strong> {{ produits.createdAt | date:'dd/MM/yyyy' }}</p>
+    <button (click)="goBack()">Retour</button>
+  </div>
+
+  <ng-template #notFound>
+    <p>Produit non trouvé</p>
+    <button (click)="goBack()">Retour à la liste</button>
+  </ng-template>
+</div>
+

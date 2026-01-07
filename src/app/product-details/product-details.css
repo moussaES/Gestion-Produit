@@ -1,0 +1,193 @@
+/* Container principal */
+.details-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fa;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card des détails */
+.details-container > div {
+  background: white;
+  border-radius: 20px;
+  padding: 45px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Effet de fond décoratif */
+.details-container > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Titre */
+.details-container h2 {
+  font-size: 32px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30px;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Paragraphes d'information */
+.details-container p {
+  font-size: 18px;
+  line-height: 2;
+  color: #555;
+  margin-bottom: 18px;
+  padding: 15px 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+}
+
+.details-container p:hover {
+  background: #f0f0f0;
+  transform: translateX(5px);
+}
+
+/* Strong labels */
+.details-container p strong {
+  color: #667eea;
+  font-weight: 700;
+  display: inline-block;
+  min-width: 140px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Bouton Retour */
+.details-container button {
+  margin-top: 30px;
+  padding: 16px 40px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.details-container button:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.details-container button:active {
+  transform: translateY(-1px);
+}
+
+/* Section "Produit non trouvé" */
+.details-container ng-template {
+  text-align: center;
+}
+
+.details-container > div p:first-child:only-of-type,
+.details-container p:first-of-type:last-of-type {
+  text-align: center;
+  font-size: 24px;
+  color: #ff6b6b;
+  background: #fff5f5;
+  border-left: 4px solid #ff6b6b;
+  padding: 30px;
+  margin-bottom: 25px;
+}
+
+/* Style pour le message d'erreur */
+[ng-reflect-ng-if="false"] + ng-template p {
+  text-align: center;
+  font-size: 24px;
+  color: #ff6b6b;
+  background: #fff5f5;
+  border-left: 4px solid #ff6b6b;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+/* Animation d'entrée */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details-container > div {
+  animation: slideIn 0.5s ease-out;
+}
+
+/* Badge pour l'ID */
+.details-container p:first-of-type {
+  background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+  border-left-color: #764ba2;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .details-container {
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .details-container > div {
+    padding: 30px 20px;
+  }
+
+  .details-container h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+
+  .details-container p {
+    font-size: 16px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+  }
+
+  .details-container p strong {
+    display: block;
+    margin-bottom: 5px;
+    min-width: auto;
+    font-size: 14px;
+  }
+
+  .details-container button {
+    padding: 14px 30px;
+    font-size: 14px;
+    width: 100%;
+  }
+}
